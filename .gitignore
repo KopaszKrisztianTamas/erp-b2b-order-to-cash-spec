@@ -1,0 +1,17 @@
+# Napi lokális állapot-szinkronizációs pillanatképek (Docs Hydration)
+Daily_Docs_Hydration/
+
+# IDE és szerkesztő konfigurációs mappák
+.idea/
+*.iml
+.vscode/
+
+# Draw.io és BPMN szerkesztők ideiglenes/biztonsági mentés fájljai
+*.bkp
+*.tmp
+~$*
+
+# Windows és macOS operációs rendszer fájlok
+Thumbs.db
+Desktop.ini
+.DS_Store
