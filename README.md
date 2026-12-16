@@ -1,2 +1,12 @@
+# B2B Order-to-Cash (O2C) Funkcionális Specifikáció
 
+*Munkaközi dokumentáció (WIP) – KKV ERP környezet*
 
+## Célkitűzés
+A repó célja egy KKV vállalatirányítási rendszer (ERP) B2B értékesítési és számlázási folyamatának (Order-to-Cash) funkcionális specifikálása a vevői megrendelés rögzítésétől a készletfoglaláson és számlázáson át a pénzügyi kiegyenlítésig.
+
+## Érintett területek (tervezett hatókör)
+- Értékesítés (vevői megrendelés, partneri feltételek)
+- Készletgazdálkodás (foglalás, szállítólevél)
+- Számlázás (vevői számla, módosítás/sztornó)
+- Pénzügy (követeléskövetés, kiegyenlítés)

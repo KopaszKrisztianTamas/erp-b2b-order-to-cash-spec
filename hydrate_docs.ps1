@@ -1,4 +1,4 @@
-# hydrate_docs.ps1 - PEAS B2B Docs-as-Code & Diagram Hydration Script
+# hydrate_docs.ps1 - ERP B2B Docs-as-Code & Diagram Hydration Script
 $RepoRoot = $PSScriptRoot
 $OutDir = Join-Path $RepoRoot "Daily_Docs_Hydration"
 if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
