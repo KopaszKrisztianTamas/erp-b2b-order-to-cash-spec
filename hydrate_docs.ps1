@@ -9,7 +9,9 @@ $OutFile = Join-Path $OutDir "Napi_Docs_Allapot_$Timestamp.txt"
 $TextFiles = Get-ChildItem -Path $RepoRoot -Recurse -Include *.md, *.yaml, *.yml, *.bpmn |
     Where-Object { $_.FullName -notmatch "\\(\.git|Daily_Docs_Hydration)\\" }
 
-$Content = @("=== IKRON BA DOCS-AS-CODE HYDRATION ($Timestamp) ===`n")
+$Content = @("=== ERP B2B O2C DOCS HYDRATION ($Timestamp) ===`n")
+$LastCommit = git -C $RepoRoot log -1 --oneline
+$Content += "LAST COMMIT: $LastCommit`n"
 
 foreach ($File in $TextFiles) {
     $RelPath = $File.FullName.Substring($RepoRoot.Length + 1)
