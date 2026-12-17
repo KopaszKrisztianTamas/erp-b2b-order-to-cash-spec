@@ -1,5 +1,6 @@
 # Napi lokális állapot-szinkronizációs pillanatképek (Docs Hydration)
 Daily_Docs_Hydration/
+*.ps1
 
 # IDE és szerkesztő konfigurációs mappák
 .idea/
