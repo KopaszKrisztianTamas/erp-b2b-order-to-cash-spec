@@ -3,7 +3,7 @@ Egy KKV B2B értékesítési–raktározási–számlázási–pénzügyi folyam
 ## 1.1 AS-IS vs. TO-BE Összehasonlítás
 
 | Szempont | AS-IS | AS-IS Üzleti hátrány| TO-BE (Integrált ERP) | TO-BE Üzleti előny |
-|-|-|-|-|
+|---|---|---|---|---|
 |rendelésfelvétel| telefonon vagy e-mailben érkező igény rögzítése közös Excelbe| megrendelések keveredhetnek az azonosító hiánya miatt, vagy nem egyedi azonosítók jöhetnek létre|rögzítés egyetlen közös rendszerbe egyedi azonosítóval|egyedi deduplikált azonosított megrendelések -> Single Source of Truth|
 |szabad készlet ellenőrzése | papiron, telefonon érkező igények újabb szeparált rendszerbe kerülnek manuálisan rögzítésre; készlet nyilvántartás papiron| összekevert vagy duplikált megrendelések, versenyhelyzet, ütköző foglalások az utolsó készletnél|valós és foglalt készlet alapján történik a megrendelés visszaigazolás| biztosított foglalás|
 |számlázás előtti visszárú |email-ből manuális rögzítés| visszárú infó elveszik és tévesen számlázásra kerül|visszárú figyelembevétele  számlázáskor| korrekt számla|
