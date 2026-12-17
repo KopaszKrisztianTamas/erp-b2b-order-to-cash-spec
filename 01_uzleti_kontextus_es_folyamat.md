@@ -1,0 +1,22 @@
+# 1. Üzleti Kontextus és Folyamatáttekintés
+Egy KKV B2B értékesítési–raktározási–számlázási–pénzügyi folyamatot vizsgálunk a megrendeléstől a kiegyenlítésig, amikor egy ~25 fős, műszaki alkatrészekkel foglalkozó B2B nagykereskedés széttagolt Excel-, telefon- és papíralapú folyamatait szeretnénk egy integrált ERP rendszerben összefogni.
+## 1.1 AS-IS vs. TO-BE Összehasonlítás
+| Szempont | AS-IS | AS-IS Üzleti hátrány| TO-BE (Integrált ERP) | TO-BE Üzleti előny |
+|-|-|-|-|
+|rendelésfelvétel| telefonon vagy e-mailben érkező igény rögzítése közös Excelbe| megrendelések keveredhetnek az azonosító hiánya miatt, vagy nem egyedi azonosítók jöhetnek létre|rögzítés egyetlen közös rendszerbe egyedi azonosítóval|egyedi deduplikált azonosított megrendelések -> Single Source of Truth|
+|szabad készlet ellenőrzése | papiron, telefonon érkező igények újabb szeparált rendszerbe kerülnek manuálisan rögzítésre; készlet nyilvántartás papiron| összekevert vagy duplikált megrendelések, versenyhelyzet, ütköző foglalások az utolsó készletnél|valós és foglalt készlet alapján történik a megrendelés visszaigazolás| biztosított foglalás|
+|számlázás előtti visszárú |email-ből manuális rögzítés| visszárú infó elveszik és tévesen számlázásra kerül|visszárú figyelembevétele  számlázáskor| korrekt számla|
+|hitelkeret-vizsgálat| késői telefonos kérdés|likviditási cash-flow problémák| megrendelés jóváhagyásakor| biztosított cash-flow|
+|számla kiállítása| szállítólevél alapján ismételt manuális rögzítéssel a külön számlázórendszerbe|manuális rögzítési hibák illetve visszárú miatt javítások sztornóval|számlagenerálás jóváhagyott szállító- és visszárú szállítólevélből|korrekt számlázás|
+|banki kiegyenlítés| ritka, heti összepontozás|késői térülésfigyelés|napi elektronikus térülés|tervezehetőbb cash-flow|
+## 1.2 End-to-End Folyamattérkép (Mermaid)
+```mermaid
+flowchart TD
+    A[Vevői megrendelés] -->
+    B[Hitelkeret- és készletellenőrzés]--> 
+    C[Készletfoglalás]-->
+    D[Szállítólevél]-->|Rendben átvéve|E[Vevői számla]--> 
+    F[Banki kiegyenlítés]
+    D-->|Számlázás előtt visszaküldve|G[Visszáru szállítólevél]-->E
+```
+

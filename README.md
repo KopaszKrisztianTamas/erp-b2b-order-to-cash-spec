@@ -10,3 +10,6 @@ A repó célja egy KKV vállalatirányítási rendszer (ERP) B2B értékesítés
 - Készletgazdálkodás (foglalás, szállítólevél)
 - Számlázás (vevői számla, módosítás/sztornó)
 - Pénzügy (követeléskövetés, kiegyenlítés)
+
+## Tartalomjegyzék
+* [01_uzleti_kontextus_es_folyamat.md](01_uzleti_kontextus_es_folyamat.md) – Üzleti kontextus, AS-IS/TO-BE, Mermaid folyamattérkép és RACI mátrix
