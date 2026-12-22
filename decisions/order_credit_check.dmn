@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="order_credit_check" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="Decision_1dpp6ym" name="Hitelkeret ellenőrzés">
+    <variable id="Variable_1" name="Hitelkeret ellenőrzés" typeRef="Any" />
+    <decisionTable id="DecisionTable_193buge">
+      <input id="Input_1" label="Hitelkereten belül?" biodi:width="191">
+        <inputExpression id="InputExpression_1" typeRef="boolean">
+          <text>withinCredit</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_174kdue" label="Tartozás &#62;15 napja?">
+        <inputExpression id="LiteralExpression_0sbu7hp" typeRef="boolean">
+          <text>overdueOver15Days</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_02uh3yn" label="Össz. tartozás &#60;20 000 Ft?">
+        <inputExpression id="LiteralExpression_1cua1bh" typeRef="boolean">
+          <text>totalDebtUnder20k</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_1jgtbr4" label="Partner típus">
+        <inputExpression id="LiteralExpression_08kmn9f" typeRef="string">
+          <text>partnerType</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Státusz" name="orderStatus" typeRef="string" biodi:width="191" />
+      <rule id="DecisionRule_1tismu6">
+        <inputEntry id="UnaryTests_1vp8q5c">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qa2nxi">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1y5ifhg">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1y06gp0">
+          <text>"standard"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1dfnitz">
+          <text>"CONFIRMED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1is3ksg">
+        <inputEntry id="UnaryTests_1bi5tlc">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11g0xsp">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0z2htdm">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0z1cosc">
+          <text>"VIP"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0hf0zob">
+          <text>"CONFIRMED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_18yon8k">
+        <inputEntry id="UnaryTests_0bw3vkz">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mo5j1e">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jdd2w3">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bj9w5i">
+          <text>"standard"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_08oyet4">
+          <text>"BLOCKED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0zylbm6">
+        <inputEntry id="UnaryTests_18wpq6e">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_03xkahp">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1yzrcth">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_04u11t6">
+          <text>"VIP"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_13jfrrn">
+          <text>"ON_HOLD_FINANCE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1s00jfd">
+        <inputEntry id="UnaryTests_1oxbj2g">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ypyjbx">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12hz7y9">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1i19p84">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_07l49uo">
+          <text>"CONFIRMED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0zrwlwb">
+        <inputEntry id="UnaryTests_0ea4win">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0raekgw">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_16fqbod">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1a3zk0p">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_04oxwvd">
+          <text>"ON_HOLD_CREDIT"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_1dpp6ym_di" dmnElementRef="Decision_1dpp6ym">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "label": "Döntés",
+      "values": [
+        {
+          "label": "jóváhagyva",
+          "value": "true"
+        },
+        {
+          "label": "elutasítva",
+          "value": "false"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_0watbu0",
+        "columns": null
+      },
+      "id": "Field_0mczzrd",
+      "key": "financeDecision",
+      "description": "Pénzügy döntése",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Megjegyzés",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1yturrv",
+        "columns": null
+      },
+      "id": "Field_0ygcuxp",
+      "key": "decisionText",
+      "description": "Pénzügyi döntés megjegyzése"
+    }
+  ],
+  "type": "default",
+  "id": "financeCreditDecision",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}

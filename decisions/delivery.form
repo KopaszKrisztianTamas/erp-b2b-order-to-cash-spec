@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "label": "Kiszállítva",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1ot9szz",
+        "columns": null
+      },
+      "id": "Field_046cw14",
+      "key": "isDelivered",
+      "description": "Sikeresen kiszállítva"
+    }
+  ],
+  "type": "default",
+  "id": "delivery",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}

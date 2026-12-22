@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "label": "customer_name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0j136qu",
+        "columns": null
+      },
+      "id": "Field_1n6pr5w",
+      "key": "textfield_cro8xh",
+      "description": "Ügyfél neve"
+    },
+    {
+      "label": "order_amount",
+      "type": "number",
+      "layout": {
+        "row": "Row_1fhkm8j",
+        "columns": null
+      },
+      "id": "Field_0oqu7h2",
+      "key": "number_x50t2j",
+      "description": "Rendelés összege"
+    }
+  ],
+  "type": "default",
+  "id": "order",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}

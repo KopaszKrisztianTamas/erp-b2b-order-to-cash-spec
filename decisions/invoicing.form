@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "label": "Kiszámlázva",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_00a83ze",
+        "columns": null
+      },
+      "id": "Field_0flwzgu",
+      "key": "isInvoiced",
+      "description": "Sikeresen számlázva"
+    }
+  ],
+  "type": "default",
+  "id": "invoicing",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}
