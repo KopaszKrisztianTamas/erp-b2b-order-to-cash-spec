@@ -1,0 +1,22 @@
+# 2. C8Run Futási és DMN Tesztjegyzőkönyv
+
+**Dátum:** 2026. december 28.  
+**Környezet:** Lokális Camunda 8 Run (Camunda 8.10 / Modeler 5.54.0)  
+**Tesztelt műtermékek:** `processes/O2C.bpmn`, `decisions/order_credit_check.dmn` (Hit policy: UNIQUE), `decisions/order.form`, `decisions/financeCreditDecision.form`
+
+## 1. Hitelkeret-ellenőrzés (DMN) tesztesetek
+
+| Teszt ID | Forgatókönyv | Bemenetek (`withinCredit` / `overdueOver15Days` / `totalDebtUnder20k` / `partnerType`) | Decision Instance Key | Process Instance Key | Időbélyeg | Várt / Tényleges szabály & `orderStatus` | Státusz | Bizonyíték |
+| --- | --- | --- | --- | --- | --- | --- | :---: | --- |
+| **T1** | Normál jóváhagyás | `true` / `false` / `false` / `"standard"` | `2251799813724287-1` | `2251799813724060` | 2026-12-28 16:53:14 | 5. sor → `"CONFIRMED"` | **PASS** | [01_dmn_eval_confirmed.jpg](screenshots/01_dmn_eval_confirmed.jpg) |
+| **T2** | Standard partner blokkolva | `true` / `true` / `false` / `"standard"` | `2251799813725097-1` | `2251799813725043` | 2026-12-28 17:12:31 | 3. sor → `"BLOCKED"` | **PASS** | [02_dmn_eval_blocked.jpg](screenshots/02_dmn_eval_blocked.jpg) |
+| **T3** | VIP pénzügyi felülvizsgálat | `true` / `true` / `false` / `"VIP"` | `2251799813725306-1` | `2251799813725259` | 2026-12-28 17:16:58 | 4. sor → `"ON_HOLD_FINANCE"` | **PASS** | [03_dmn_eval_finance.jpg](screenshots/03_dmn_eval_finance.jpg) |
+| **T4** | Hitelkeret túllépve | `false` / `false` / `false` / `"standard"` | `2251799813725433-1` | `2251799813725386` | 2026-12-28 17:19:24 | 6. sor → `"ON_HOLD_CREDIT"` | **PASS** | [04_dmn_eval_credit.jpg](screenshots/04_dmn_eval_credit.jpg) |
+
+## 2. Feltárt és javított hibák
+* **DMN `decisionId` eltérés:** A `decisions/order_credit_check.dmn` `<decision>` elemének ID-ja `Decision_1dpp6ym` volt, míg a `processes/O2C.bpmn` `decisionId="order_credit_check"` néven hívta. Javítva: a DRD `<definitions>` ID-ja `order_credit_check_drd_id`, a `<decision>` ID-ja `order_credit_check` lett.
+* **`order.form` adatkapcsolat:** Generált kulcsok (`textfield_cro8xh`, `number_x50t2j`) átírva `customerName` és `orderAmount` nevekre, és mind a 4 DMN bemeneti mező felvéve az űrlapba.
+
+## 3. Nyitott / opcionális tesztpontok
+* `financeCreditDecision.form` két ágának (`"true"` jóváhagyva → `Készlet foglalás`, `"false"` elutasítva → `Rendelés blokkolva`) lezárása Tasklistben a T3/T4 példányokon.
+* A `Készlet foglalás` Service Task (`reserve-stock`) mock/worker hiánya miatt a `CONFIRMED` / jóváhagyott ágak ezen a ponton várakoznak.
