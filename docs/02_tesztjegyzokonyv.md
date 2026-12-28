@@ -2,7 +2,7 @@
 
 **Dátum:** 2026. december 28.  
 **Környezet:** Lokális Camunda 8 Run (Camunda 8.10 / Modeler 5.54.0)  
-**Tesztelt műtermékek:** `processes/O2C.bpmn`, `decisions/order_credit_check.dmn` (Hit policy: UNIQUE), `decisions/order.form`, `decisions/financeCreditDecision.form`
+**Tesztelt műtermékek:** `processes/O2C.bpmn`, `decisions/order_credit_check.dmn` (Hit policy: UNIQUE), `forms/order.form`, `forms/financeCreditDecision.form`
 
 ## 1. Hitelkeret-ellenőrzés (DMN) tesztesetek
 
