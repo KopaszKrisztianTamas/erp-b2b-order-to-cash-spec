@@ -20,3 +20,20 @@
 ## 3. Nyitott / opcionális tesztpontok
 * `financeCreditDecision.form` két ágának (`"true"` jóváhagyva → `Készlet foglalás`, `"false"` elutasítva → `Rendelés blokkolva`) lezárása Tasklistben a T3/T4 példányokon.
 * A `Készlet foglalás` Service Task (`reserve-stock`) mock/worker hiánya miatt a `CONFIRMED` / jóváhagyott ágak ezen a ponton várakoznak.
+
+## 4. Vizuális bizonyítékok (Operate képernyőképek)
+
+### T1 – Normál jóváhagyás (`"CONFIRMED"`)
+![T1 DMN kiértékelés – CONFIRMED](screenshots/01_dmn_eval_confirmed.jpg)
+
+### T2 – Standard partner blokkolva (`"BLOCKED"`)
+![T2 DMN kiértékelés – BLOCKED](screenshots/02_dmn_eval_blocked.jpg)
+
+### T3 – VIP pénzügyi felülvizsgálat (`"ON_HOLD_FINANCE"`)
+![T3 DMN kiértékelés – ON_HOLD_FINANCE](screenshots/03_dmn_eval_finance.jpg)
+
+### T4 – Hitelkeret túllépve (`"ON_HOLD_CREDIT"`)
+![T4 DMN kiértékelés – ON_HOLD_CREDIT](screenshots/04_dmn_eval_credit.jpg)
+
+### T4 – BPMN folyamatpéldány várakozik (`Pénzügyi felülvizsgálat`)
+![T4 BPMN folyamatábra és Variables nézet](screenshots/05_bpmn_waiting_finance.jpg)
