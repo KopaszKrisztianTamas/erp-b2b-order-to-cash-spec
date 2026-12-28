@@ -8,7 +8,7 @@
         "columns": null
       },
       "id": "Field_1n6pr5w",
-      "key": "textfield_cro8xh",
+      "key": "customerName",
       "description": "Ügyfél neve"
     },
     {
@@ -19,8 +19,61 @@
         "columns": null
       },
       "id": "Field_0oqu7h2",
-      "key": "number_x50t2j",
+      "key": "orderAmount",
       "description": "Rendelés összege"
+    },
+    {
+      "label": "Hitelkereten belül?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_06fh8bt",
+        "columns": null
+      },
+      "id": "Field_0thahck",
+      "key": "withinCredit"
+    },
+    {
+      "label": "Tartozás > 15 napja?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1nvnnea",
+        "columns": null
+      },
+      "id": "Field_1i5ha2p",
+      "key": "overdueOver15Days"
+    },
+    {
+      "label": "Össz. tartozás < 20 000 Ft?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1fdwe8g",
+        "columns": null
+      },
+      "id": "Field_1g9h40n",
+      "key": "totalDebtUnder20k"
+    },
+    {
+      "label": "Partner típusa",
+      "values": [
+        {
+          "label": "standard",
+          "value": "standard"
+        },
+        {
+          "label": "VIP",
+          "value": "VIP"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1h5c8xo",
+        "columns": null
+      },
+      "id": "Field_1b66w57",
+      "key": "partnerType",
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default",
