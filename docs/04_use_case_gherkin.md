@@ -2,7 +2,7 @@
 
 ## 1. Use Case: Számlázás előtti visszáru (A. eset – Visszáru szállítólevél)
 * **Szereplők:** Raktár / Logisztika (R / A), Értékesítés (I), Számlázás (I)
-* **Előfeltétel:** A 50 db csapágyról készült kiszállítási szállítólevél, de **még nem készült vevői számla**.
+* **Előfeltétel:** Az 50 db csapágyról készült kiszállítási szállítólevél, de **még nem készült vevői számla**.
 * **Fő folyamat:**
   1. A futár visszahozza a 10 db sérült csomagolású csapágyat.
   2. A raktár rögzíti a **visszáru szállítólevelet** 10 db mennyiséggel és a sérülés okával.
@@ -10,7 +10,7 @@
 * **Utófeltétel:** A számla pontosan 40 db-ról szól (NAV adatszolgáltatással). A 10 db visszavett csapágy **karanténba (zárolt készletbe)** kerül minőségellenőrzésre.
 * **Tiltott művelet (Üzleti szabály):** Számlázás előtti visszárunál **tilos** jóváíró vagy sztornó számlát kiállítani.
 
-## 2. Use Case: Számlázás utáni visszáru (B. eset – Jóváíró számla és karantén)
+## 2. Use Case: Számlázás utáni visszáru (B. eset - Jóváíró számla és karantén)
 * **Szereplők:** Raktár / Logisztika (R / A), Számlázás (R / A), Pénzügy (I / C), Értékesítés (I)
 * **Előfeltétel:** A 20 db szelepről kiállított vevői számla már **lezárt és NAV-nak jelentett**, de pénzügyileg még **nincs kiegyenlítve**.
 * **Fő folyamat:**
@@ -21,7 +21,27 @@
   5. A minőségellenőrzés után az eladható (szabad) raktárkészlet csak annyival nő, ahány db-ot jóváhagytak.
 * **Utófeltétel:** A vevő egyenlege és elérhető hitelkerete frissült; a hibás áru elkülönített karanténkészleten van.
 
-## 3. Gherkin (BDD) forgatókönyvek (`Feature / Scenario`)
+## 3. Use Case: Számlázás utáni visszáru (C. eset – Már fizetett számla után érkező visszáru)
+* **Szereplők:** Raktár / Logisztika (R / A), Számlázás (R / A), Pénzügy (R / A – visszautalás/beszámítás), Értékesítés (I)
+* **Előfeltétel:** A 20 db szelepről kiállított vevői számla **lezárt, NAV-nak jelentett**, és **pénzügyileg már kiegyenlített**.
+* **Fő folyamat (visszautalás):**
+  1.a A vevő visszaküldi az 5 db hibás szelepet; a raktár rögzíti a **visszáru szállítólevelet**, és az árut **karanténba** helyezi.
+  2.a A számlázás az eredeti számlára hivatkozva kiállít egy **jóváíró számlát** 5 db szelepről (NAV adatszolgáltatással).
+  3. A pénzügy **túlfizetésként** (vevővel szembeni kötelezettségként) könyveli az 5 db szelep összegét.
+  4. A pénzügy visszautalja az összeget a vevő bankszámlájára és lezárja a túlfizetést.
+* **Hiba ág**: 
+	*1.b amikor a raktár rögzíteni próbálja a visszáru levelet de a rendszer hibára fut mivel már kiállításra került korábban ugyancsak 5 db szelepről visszáru levél, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e visszáru levél kiállítását. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
+	2.b az 1.b esethez hasonlóan amikor a számlázás kiállítani próbál jóváíró számlát az 5 szelepről, de már került kiállításra korábban a hivatkozott eredeti számlára jóváíró számla ugyancsak 5 szelepről, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e jóváíró számlát. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
+* **Alternatív ág (beszámítás):** A 4. lépés helyett a vevő kérésére és megállapodás szerint a pénzügy a túlfizetést **jóváírásként a következő megrendelésbe számítja be**.
+* **Utófeltétel:** 
+	* **Sikergarancia**: A jóváíró számla kiállítva és NAV-nak jelentve; az 5 db szelep karanténban van (a szabad készlet nem nőtt); a vevői egyenlegen a túlfizetés könyvelve vagy már rendezve.
+	* **Minimum garancia**: megszakítás vagy hibás/duplikált rögzítés esetén sem keletkezik az eredeti 20 db-ot meghaladó összegű visszáru vagy jóváírás, és nem indul visszautalás jóváíró számla nélkül.
+* **Tiltott művelet (Üzleti szabály):** 
+	* Részleges visszárunál (5/20 db) **tilos** sztornó számlát kiállítani az eredeti 20 db-os számlára.
+	* a rendszernek a **kumulált mennyiséget** kell ellenőriznie visszáru levél illetve jóváíró számlán szereplő tétel darabszámára vonatkozóan, és blokkolnia, ha az új visszáru vagy jóváíró számla összesen túllépné az eredetileg leszámlázott mennyiséget.
+	* az eredeti számlára csak meglévő, lezárt számlák listájából lehet hivatkozni (szabad szöveges bevitel tilos)
+
+## 4. Gherkin (BDD) forgatókönyvek (`Feature / Scenario`)
 
 ```gherkin
 Feature: B2B visszáru és jóváíró számla kezelése
