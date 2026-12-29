@@ -14,7 +14,7 @@
 | **T4** | Hitelkeret túllépve | `false` / `false` / `false` / `"standard"` | `2251799813725433-1` | `2251799813725386` | 2026-12-28 17:19:24 | 6. sor → `"ON_HOLD_CREDIT"` | **PASS** | [04_dmn_eval_credit.jpg](screenshots/04_dmn_eval_credit.jpg) |
 
 ## 2. Feltárt és javított hibák
-* **DMN `decisionId` eltérés:** A `decisions/order_credit_check.dmn` `<decision>` elemének ID-ja `Decision_1dpp6ym` volt, míg a `processes/O2C.bpmn` `decisionId="order_credit_check"` néven hívta. Javítva: a DRD `<definitions>` ID-ja `order_credit_check_drd_id`, a `<decision>` ID-ja `order_credit_check` lett.
+* **DMN `decisionId` eltérés:** A `decisions/order_credit_check.dmn` `<decision>` elemének ID-ja `Decision_1dpp6ym` volt, míg a `processes/O2C.bpmn` `decisionId="order_credit_check"` néven hívta. Javítva: a DRD `<definitions>` ID-ja `o2c_decisions_drd`, a `<decision>` ID-ja `order_credit_check` lett.
 * **`order.form` adatkapcsolat:** Generált kulcsok (`textfield_cro8xh`, `number_x50t2j`) átírva `customerName` és `orderAmount` nevekre, és mind a 4 DMN bemeneti mező felvéve az űrlapba.
 
 ## 3. Nyitott / opcionális tesztpontok
