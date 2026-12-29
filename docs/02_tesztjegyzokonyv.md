@@ -17,11 +17,16 @@
 * **DMN `decisionId` eltérés:** A `decisions/order_credit_check.dmn` `<decision>` elemének ID-ja `Decision_1dpp6ym` volt, míg a `processes/O2C.bpmn` `decisionId="order_credit_check"` néven hívta. Javítva: a DRD `<definitions>` ID-ja `o2c_decisions_drd`, a `<decision>` ID-ja `order_credit_check` lett.
 * **`order.form` adatkapcsolat:** Generált kulcsok (`textfield_cro8xh`, `number_x50t2j`) átírva `customerName` és `orderAmount` nevekre, és mind a 4 DMN bemeneti mező felvéve az űrlapba.
 
-## 3. Nyitott / opcionális tesztpontok
-* `financeCreditDecision.form` két ágának (`"true"` jóváhagyva → `Készlet foglalás`, `"false"` elutasítva → `Rendelés blokkolva`) lezárása Tasklistben a T3/T4 példányokon.
+## 3. Pénzügyi felülvizsgálat (Tasklist) lezárt tesztágai
+| Teszt ID | Process Instance Key | `orderStatus` | `financeDecision` | `decisionText` | Folyamat végállapot | Státusz | Bizonyíték |
+| --- | --- | --- | --- | --- | --- | :---: | --- |
+| **T3** | `2251799813725259` | `"ON_HOLD_FINANCE"` | `"false"` | `"Hitelkeret túllépés miatt elutasítva"` | `Completed` (`Rendelés blokkolva`, 2026-12-28 17:33:31) | **PASS** | [06_t3_finance_rejected.jpg](screenshots/06_t3_finance_rejected.jpg) |
+| **T4** | `2251799813725386` | `"ON_HOLD_CREDIT"` | `"true"` | `"T4 jovahagyva - keszletfoglalasra"` | `Active` (várakozik: `Készlet foglalás` Service Task) | **PASS** | [07_t4_finance_approved_waiting_stock.jpg](screenshots/07_t4_finance_approved_waiting_stock.jpg) |
+
+## 4. Nyitott / opcionális tesztpontok
 * A `Készlet foglalás` Service Task (`reserve-stock`) mock/worker hiánya miatt a `CONFIRMED` / jóváhagyott ágak ezen a ponton várakoznak.
 
-## 4. Vizuális bizonyítékok (Operate képernyőképek)
+## 5. Vizuális bizonyítékok (Operate képernyőképek)
 
 ### T1 – Normál jóváhagyás (`"CONFIRMED"`)
 ![T1 DMN kiértékelés – CONFIRMED](screenshots/01_dmn_eval_confirmed.jpg)
@@ -37,3 +42,9 @@
 
 ### T4 – BPMN folyamatpéldány várakozik (`Pénzügyi felülvizsgálat`)
 ![T4 BPMN folyamatábra és Variables nézet](screenshots/05_bpmn_waiting_finance.jpg)
+
+### T3 – Pénzügyi felülvizsgálat elutasítva (`"false"` → `Rendelés blokkolva`)
+![T3 pénzügyi döntés elutasítva](screenshots/06_t3_finance_rejected.jpg)
+
+### T4 – Pénzügyi felülvizsgálat jóváhagyva (`"true"` → `Készlet foglalás` várakozás)
+![T4 pénzügyi döntés jóváhagyva](screenshots/07_t4_finance_approved_waiting_stock.jpg)
