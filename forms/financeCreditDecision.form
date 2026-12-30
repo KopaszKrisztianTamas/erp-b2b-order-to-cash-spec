@@ -33,7 +33,10 @@
       },
       "id": "Field_0ygcuxp",
       "key": "decisionText",
-      "description": "Pénzügyi döntés megjegyzése"
+      "description": "Pénzügyi döntés megjegyzése",
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default",
