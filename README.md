@@ -15,6 +15,7 @@ Ez a repó egy **cégfüggetlen B2B Order-to-Cash (O2C) referencia-esettanulmán
 - **Végrehajtható folyamat- és döntésmodellezés:** BPMN 2.0 ábra (`processes/O2C.bpmn`), DMN 1.3 hitelkeret-döntési tábla (`decisions/order_credit_check.dmn`), FEEL kifejezések és Camunda űrlapok (`forms/*.form`).
 - **Helyi futtatási és tesztbizonyítékok:** T1–T4 DMN/BPMN tesztesetek Camunda 8 Run környezetben Operate képernyőképekkel (`docs/02`, `docs/03`).
 - **Visszáru kivételkezelés (A/B/C eset):** Use Case leírások (siker- és minimum garanciákkal) és Gherkin BDD forgatókönyvek (`docs/04`).
+- **Követelményjegyzék (1. rész – visszáru és globális NFR):** Atomi funkcionális (FR-01–FR-12) és KKV Lean nem-funkcionális (NFR-01–NFR-08) követelmények (`docs/05`).
 
 ### Hatókörön kívül (Out-of-Scope – jelenlegi tudatos szűkítések)
 A KKV Lean fókusz és a fokozatos építkezés miatt az alábbi területek **jelenleg nem** részei az esettanulmánynak:
@@ -28,3 +29,4 @@ A KKV Lean fókusz és a fokozatos építkezés miatt az alábbi területek **je
 * [02_tesztjegyzokonyv.md](docs/02_tesztjegyzokonyv.md) - C8Run futási és DMN hitelkeret-ellenőrzési tesztjegyzőkönyv, Operate bizonyítékok és javított hibák
 * [03_technikai_specifikacio.md](docs/03_technikai_specifikacio.md) - Technikai specifikáció: BPMN sávok, DMN szabályok, FEEL elágazások és űrlapmezők
 * [04_use_case_gherkin.md](docs/04_use_case_gherkin.md) - Visszáru és jóváíró számla Use Case leírások és Gherkin (BDD) forgatókönyvek
+* [05_kovetelmenyek_es_rtm.md](docs/05_kovetelmenyek_es_rtm.md) - Funkcionális (FR-01–FR-12) és globális nem-funkcionális (NFR-01–NFR-08) követelményjegyzék (WIP)
