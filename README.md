@@ -2,14 +2,26 @@
 
 *Munkaközi dokumentáció (WIP) – KKV ERP környezet*
 
-## Célkitűzés
-A repó célja egy KKV vállalatirányítási rendszer (ERP) B2B értékesítési és számlázási folyamatának (Order-to-Cash) funkcionális specifikálása a vevői megrendelés rögzítésétől a készletfoglaláson és számlázáson át a pénzügyi kiegyenlítésig.
+## Projekt jellege és célkitűzés
 
-## Érintett területek (tervezett hatókör)
-- Értékesítés (vevői megrendelés, partneri feltételek)
-- Készletgazdálkodás (foglalás, szállítólevél)
-- Számlázás (vevői számla, módosítás/sztornó)
-- Pénzügy (követeléskövetés, kiegyenlítés)
+Ez a repó egy **cégfüggetlen B2B Order-to-Cash (O2C) referencia-esettanulmány (MVP / függőleges szelet)** egy ~25 fős KKV nagykereskedés példáján.
+
+**Célja nem egy teljes körű, éles ERP-rendszer teljes modul-specifikációja**, hanem annak bemutatása, hogyan épül fel egy *Docs-as-Code* szemléletű, fejlesztő- és QA-barát funkcionális dokumentáció a vevői megrendelés rögzítésétől a hitelkeret-ellenőrzésen, készletfoglaláson és számlázáson át a pénzügyi kiegyenlítésig (valamint a visszáru kivételágakig).
+
+## Hatókör (In-Scope / Out-of-Scope)
+
+### Hatókörön belül (In-Scope – jelenleg elkészült)
+- **End-to-end O2C alapfolyamat:** AS-IS / TO-BE elemzés, Mermaid folyamatábra és RACI felelősségi mátrix (`docs/01`).
+- **Végrehajtható folyamat- és döntésmodellezés:** BPMN 2.0 ábra (`processes/O2C.bpmn`), DMN 1.3 hitelkeret-döntési tábla (`decisions/order_credit_check.dmn`), FEEL kifejezések és Camunda űrlapok (`forms/*.form`).
+- **Helyi futtatási és tesztbizonyítékok:** T1–T4 DMN/BPMN tesztesetek Camunda 8 Run környezetben Operate képernyőképekkel (`docs/02`, `docs/03`).
+- **Visszáru kivételkezelés (A/B/C eset):** Use Case leírások (siker- és minimum garanciákkal) és Gherkin BDD forgatókönyvek (`docs/04`).
+
+### Hatókörön kívül (Out-of-Scope – jelenlegi tudatos szűkítések)
+A KKV Lean fókusz és a fokozatos építkezés miatt az alábbi területek **jelenleg nem** részei az esettanulmánynak:
+- **Pénzügy / számvitel mélyfúrása:** Devizás ügyletek és árfolyamkülönbözet, ÁFA-kulcs-kezelés, gyűjtőszámla, főkönyvi feladás.
+- **Logisztikai komplexitás:** Részszállítás / hátralékkezelés (backorder), többraktáras készletnyilvántartás, útvonaltervezés.
+- **Külső rendszerintegrációk:** Éles NAV Online Számla XML küldés, automatizált banki adatkapcsolat (MT940 / PSD2).
+- **Infrastruktúra és jogosultság:** Teljes RBAC jogosultsági mátrix éles konfigurációja, valamint a `reserve-stock` külső job worker implementációja (lokális C8Run környezetben a token ennél a Service Tasknál várakozik; lásd `docs/03`).
 
 ## Tartalomjegyzék
 * [01_uzleti_kontextus_es_folyamat.md](docs/01_uzleti_kontextus_es_folyamat.md) - Üzleti kontextus, AS-IS/TO-BE, Mermaid folyamattérkép és RACI mátrix
