@@ -15,7 +15,7 @@
 * **Előfeltétel:** A 20 db szelepről kiállított vevői számla már **lezárt és NAV-nak jelentett**, de pénzügyileg még **nincs kiegyenlítve**.
 * **Fő folyamat:**
   1. A vevő 3 nappal a kiszállítás után jelzi, hogy 5 db szelep hibás, és visszaküldi őket.
-  2. A raktár átveszi az árut, rögzíti a **visszáru bevételezést** és **karanténba (zárolt készletbe)** helyezi az 5 db szelepet.
+  2. A raktár átveszi az árut, rögzíti a **visszáru szállítólevelet** és **karanténba (zárolt készletbe)** helyezi az 5 db szelepet.
   3. A számlázás az eredeti számlára hivatkozva kiállít egy **jóváíró (helyesbítő) számlát** 5 db szelepről (NAV adatszolgáltatással).
   4. A pénzügyi modul csökkenti a vevő nyitott követelését az 5 db szelep értékével, felszabadítva az elérhető hitelkeretet.
   5. A minőségellenőrzés után az eladható (szabad) raktárkészlet csak annyival nő, ahány db-ot jóváhagytak.
@@ -25,20 +25,20 @@
 * **Szereplők:** Raktár / Logisztika (R / A), Számlázás (R / A), Pénzügy (R / A – visszautalás/beszámítás), Értékesítés (I)
 * **Előfeltétel:** A 20 db szelepről kiállított vevői számla **lezárt, NAV-nak jelentett**, és **pénzügyileg már kiegyenlített**.
 * **Fő folyamat (visszautalás):**
-  1.a A vevő visszaküldi az 5 db hibás szelepet; a raktár rögzíti a **visszáru szállítólevelet**, és az árut **karanténba** helyezi.
-  2.a A számlázás az eredeti számlára hivatkozva kiállít egy **jóváíró számlát** 5 db szelepről (NAV adatszolgáltatással).
+  1. A vevő visszaküldi az 5 db hibás szelepet; a raktár rögzíti a **visszáru szállítólevelet**, és az árut **karanténba** helyezi.
+  2. A számlázás az eredeti számlára hivatkozva kiállít egy **jóváíró számlát** 5 db szelepről (NAV adatszolgáltatással).
   3. A pénzügy **túlfizetésként** (vevővel szembeni kötelezettségként) könyveli az 5 db szelep összegét.
   4. A pénzügy visszautalja az összeget a vevő bankszámlájára és lezárja a túlfizetést.
 * **Hiba ág**: 
-	*1.b amikor a raktár rögzíteni próbálja a visszáru levelet de a rendszer hibára fut mivel már kiállításra került korábban ugyancsak 5 db szelepről visszáru levél, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e visszáru levél kiállítását. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
-	2.b az 1.b esethez hasonlóan amikor a számlázás kiállítani próbál jóváíró számlát az 5 szelepről, de már került kiállításra korábban a hivatkozott eredeti számlára jóváíró számla ugyancsak 5 szelepről, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e jóváíró számlát. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
+	*1a. amikor a raktár rögzíteni próbálja a visszáru szállítólevelet de a rendszer hibára fut mivel már kiállításra került korábban ugyancsak 5 db szelepről visszáru szállítólevél, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e visszáru szállítólevél kiállítását. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
+	2a. az 1a. esethez hasonlóan amikor a számlázás kiállítani próbál jóváíró számlát az 5 szelepről, de már került kiállításra korábban a hivatkozott eredeti számlára jóváíró számla ugyancsak 5 szelepről, akkor a rendszer megerősítést kér a felhasználótól, hogy valóban újabb 5 db szelepről kér-e jóváíró számlát. Ha igen, akkor kiállítja, ha nem akkor nem történik újabb kiállítása.
 * **Alternatív ág (beszámítás):** A 4. lépés helyett a vevő kérésére és megállapodás szerint a pénzügy a túlfizetést **jóváírásként a következő megrendelésbe számítja be**.
 * **Utófeltétel:** 
 	* **Sikergarancia**: A jóváíró számla kiállítva és NAV-nak jelentve; az 5 db szelep karanténban van (a szabad készlet nem nőtt); a vevői egyenlegen a túlfizetés könyvelve vagy már rendezve.
 	* **Minimum garancia**: megszakítás vagy hibás/duplikált rögzítés esetén sem keletkezik az eredeti 20 db-ot meghaladó összegű visszáru vagy jóváírás, és nem indul visszautalás jóváíró számla nélkül.
 * **Tiltott művelet (Üzleti szabály):** 
 	* Részleges visszárunál (5/20 db) **tilos** sztornó számlát kiállítani az eredeti 20 db-os számlára.
-	* a rendszernek a **kumulált mennyiséget** kell ellenőriznie visszáru levél illetve jóváíró számlán szereplő tétel darabszámára vonatkozóan, és blokkolnia, ha az új visszáru vagy jóváíró számla összesen túllépné az eredetileg leszámlázott mennyiséget.
+	* a rendszernek a **kumulált mennyiséget** kell ellenőriznie visszáru szállítólevél illetve jóváíró számlán szereplő tétel darabszámára vonatkozóan, és blokkolnia, ha az új visszáru vagy jóváíró számla összesen túllépné az eredetileg leszámlázott mennyiséget.
 	* az eredeti számlára csak meglévő, lezárt számlák listájából lehet hivatkozni (szabad szöveges bevitel tilos)
 
 ## 4. Gherkin (BDD) forgatókönyvek (`Feature / Scenario`)
@@ -57,7 +57,7 @@ Feature: B2B visszáru és jóváíró számla kezelése
   Scenario: Számlázás utáni visszáru – jóváíró számla, karantén és hitelkeret-felszabadítás (B. eset)
     Given egy 20 db szelepről kiállított vevői számla lezárt és NAV-nak jelentett állapotban van
     And a számla pénzügyileg még nincs kiegyenlítve
-    When a vevő 5 db hibás szelepet visszaküld, és a raktár rögzíti a visszáru bevételezést
+    When a vevő 5 db hibás szelepet visszaküld, és a raktár rögzíti a visszáru szállítólevelet
     Then az 5 db szelep karanténba (zárolt készletbe) kerül, az eladható szabad készlet nem nő
     And a számlázási modul az eredeti számlára hivatkozva kiállít egy jóváíró számlát 5 db szelepről
     And a pénzügyi modul az 5 db szelep értékével csökkenti a vevő nyitott követelését és felszabadítja az elérhető hitelkeretét
