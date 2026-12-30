@@ -37,7 +37,7 @@
 	* **Sikergarancia**: A jóváíró számla kiállítva és NAV-nak jelentve; az 5 db szelep karanténban van (a szabad készlet nem nőtt); a vevői egyenlegen a túlfizetés könyvelve vagy már rendezve.
 	* **Minimum garancia**: megszakítás vagy hibás/duplikált rögzítés esetén sem keletkezik az eredeti 20 db-ot meghaladó összegű visszáru vagy jóváírás, és nem indul visszautalás jóváíró számla nélkül.
 * **Tiltott művelet (Üzleti szabály):** 
-	* Részleges visszárunál (5/20 db) **tilos** sztornó számlát kiállítani az eredeti 20 db-os számlára.
+	* Részleges visszárunál (5/20 db) az alapértelmezett eljárás a jóváíró számla kiállítása; a teljes számla sztornózását a rendszer nem tiltja le, de figyelmeztetést és kötelező indoklást kér.
 	* a rendszernek a **kumulált mennyiséget** kell ellenőriznie visszáru szállítólevél illetve jóváíró számlán szereplő tétel darabszámára vonatkozóan, és blokkolnia, ha az új visszáru vagy jóváíró számla összesen túllépné az eredetileg leszámlázott mennyiséget.
 	* az eredeti számlára csak meglévő, lezárt számlák listájából lehet hivatkozni (szabad szöveges bevitel tilos)
 
@@ -75,6 +75,5 @@ Feature: B2B visszáru és jóváíró számla kezelése
     Then az 5 db szelep karanténba (zárolt készletbe) kerül, a szabad készlet még nem nő
     And a számlázás az eredeti számlára hivatkozva jóváíró számlát állít ki az 5 db szelepről
     And a pénzügy túlfizetésként (vevővel szembeni kötelezettségként) könyveli az 5 db szelep árát, majd megállapodás szerint visszautalja vagy beszámítja a következő rendelésbe
-    But az eredeti számláról sztornó számla nem készül
-    
+    But a teljes számla sztornózását a rendszer részleges visszáru esetén figyelmeztetéssel és kötelező indoklás kérésével kezeli (alapértelmezetten jóváíró számla készül)    
 ```

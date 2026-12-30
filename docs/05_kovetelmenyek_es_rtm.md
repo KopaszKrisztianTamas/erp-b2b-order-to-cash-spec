@@ -5,20 +5,20 @@
 
 ## 1. Funkcionális követelmények (FR – Visszáru és jóváíró számla)
 
-| ID | Követelmény megfogalmazása | Forrás |
-| --- | --- | --- |
-| **FR-01** | A rendszernek képesnek kell lennie visszáru szállítólevél kiállítására. | `docs/04` (UC-01–03) |
-| **FR-02** | A rendszernek képesnek kell lennie visszáru érkezése esetén a tételek karanténba (zárolt készletbe) vételezésére. | `docs/04` (UC-01–03) |
-| **FR-03** | A rendszernek képesnek kell lennie a karanténban az áru típusának és mennyiségének nyilvántartására. | `docs/04` (UC-01–03) |
-| **FR-04** | A rendszernek képesnek kell lennie a karanténban lévő áru vizsgálatát követően a minőségének rögzítésére, amely alapján a tételek szabad készlet vagy selejt állapotba kerülhetnek. | `docs/04` (UC-02, Gherkin) |
-| **FR-05** | A rendszernek képesnek kell lennie jóváíró számlát kiállítania kizárólag a felhasználó által meglévő, lezárt számlák listájából kiválasztott számlára. | `docs/04` (UC-02, UC-03) |
-| **FR-06** | A rendszernek képesnek kell lennie a jóváíró számlát, illetve a visszáru szállítólevelet úgy kiállítania, hogy az eredeti számlán szereplő tételek kumulált darabszámának mennyiségi korlátját ne lépje túl. | `docs/04` (UC-03) |
-| **FR-07** | A rendszernek képesnek kell lennie a jóváíró számlát a normál számlához hasonlóan úgy kiállítania, hogy eleget tegyen a NAV adatszolgáltatási átadási kötelezettségnek. | `docs/04` (UC-02, UC-03) |
-| **FR-08** | A rendszernek képesnek kell lennie létező jóváíró számla alapján túlfizetést könyvelni a vevő egyenlegére. | `docs/04` (UC-03) |
-| **FR-09** | A rendszernek képesnek kell lennie a vevő bankszámlájára utalási megbízás rögzítésére túlfizetés esetén, amennyiben a vevővel való megállapodás (partner törzsadat) azt megköveteli. | `docs/04` (UC-03) |
-| **FR-10** | A rendszernek képesnek kell lennie a vevő túlfizetését a későbbi megrendeléseinek összegében jóváírni, kiegyenlíteni, amennyiben a vevővel való megállapodás (partner törzsadat) azt lehetővé teszi. | `docs/04` (UC-03) |
-| **FR-11** | A rendszernek figyelmeztetést és explicit felhasználói megerősítést kell kérnie, ha ugyanarra az eredeti számlára és azonos tételmennyiségre már létezik visszáru szállítólevél vagy jóváíró számla. | `docs/04` (UC-03: 1a, 2a) |
-| **FR-12** | A rendszer részleges visszáru esetén a teljes számla sztornózását nem tiltja le, de figyelmeztetést és kötelező indoklást kér. | `docs/04` (UC-03 – pontosított szabály) |
+| ID        | Követelmény megfogalmazása                                                                                                                                                                                   | Forrás                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| **FR-01** | A rendszernek képesnek kell lennie visszáru szállítólevél kiállítására.                                                                                                                                      | `docs/04` (UC-01–03)                    |
+| **FR-02** | A rendszernek képesnek kell lennie visszáru érkezése esetén a tételek karanténba (zárolt készletbe) vételezésére.                                                                                            | `docs/04` (UC-01–03)                    |
+| **FR-03** | A rendszernek képesnek kell lennie a karanténban az áru típusának és mennyiségének nyilvántartására.                                                                                                         | `docs/04` (UC-01–03)                    |
+| **FR-04** | A rendszernek képesnek kell lennie a karanténban lévő áru vizsgálatát követően a minőségének rögzítésére, amely alapján a tételek szabad készlet vagy selejt állapotba kerülhetnek.                          | `docs/04` (UC-02, Gherkin)              |
+| **FR-05** | A rendszernek képesnek kell lennie jóváíró számlát kiállítania kizárólag a felhasználó által meglévő, lezárt számlák listájából kiválasztott számlára.                                                       | `docs/04` (UC-02, UC-03)                |
+| **FR-06** | A rendszernek képesnek kell lennie a jóváíró számlát, illetve a visszáru szállítólevelet úgy kiállítania, hogy az eredeti számlán szereplő tételek kumulált darabszámának mennyiségi korlátját ne lépje túl. | `docs/04` (UC-03)                       |
+| **FR-07** | A rendszernek képesnek kell lennie a jóváíró számlát a normál számlához hasonlóan úgy kiállítania, hogy eleget tegyen a NAV adatszolgáltatási átadási kötelezettségnek.                                      | `docs/04` (UC-02, UC-03)                |
+| **FR-08** | A rendszernek képesnek kell lennie létező jóváíró számla alapján túlfizetést könyvelni a vevő egyenlegére.                                                                                                   | `docs/04` (UC-03)                       |
+| **FR-09** | A rendszernek képesnek kell lennie a vevő bankszámlájára utalási megbízás rögzítésére túlfizetés esetén, amennyiben a vevővel való megállapodás (partner törzsadat) azt megköveteli.                         | `docs/04` (UC-03)                       |
+| **FR-10** | A rendszernek képesnek kell lennie a vevő túlfizetését a későbbi megrendeléseinek összegében jóváírni, kiegyenlíteni, amennyiben a vevővel való megállapodás (partner törzsadat) azt lehetővé teszi.         | `docs/04` (UC-03)                       |
+| **FR-11** | A rendszernek figyelmeztetést és explicit felhasználói megerősítést kell kérnie, ha ugyanarra az eredeti számlára és azonos tételmennyiségre már létezik visszáru szállítólevél vagy jóváíró számla.         | `docs/04` (UC-03: 1a, 2a)               |
+| **FR-12** | A rendszer részleges visszáru esetén a teljes számla sztornózását nem tiltja le, de figyelmeztetést és kötelező indoklást kér.                                                                               | `docs/04` (UC-03 – pontosított szabály) |
 
 ## 2. Globális nem-funkcionális követelmények (NFR – KKV Lean)
 
