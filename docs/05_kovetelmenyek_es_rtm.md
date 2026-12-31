@@ -1,5 +1,5 @@
 
-# # 5. Funkcionális (FR) és Nem-funkcionális (NFR) Követelmények – O2C Alapfolyamat, Visszáru és Globális Minőségi Elvárások
+# 5. Funkcionális (FR) és Nem-funkcionális (NFR) Követelmények – O2C Alapfolyamat, Visszáru és Globális Minőségi Elvárások
 
 *Munkaközi dokumentáció (WIP) – A 7b. Napon egészül ki a kétirányú követhetőségi mátrixszal (RTM).*
 

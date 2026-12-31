@@ -44,18 +44,18 @@ A folyamatmodell egyetlen végrehajtható BPMN 2.0 folyamatban (`Collaboration_0
 ## 4. Felhasználói űrlapok és meződefiníciók (`forms/*.form`)
 Minden `.form` fájl a `forms/` mappában található (Camunda Cloud `8.10.0`, Form schema `19`).
 
-| Űrlap (`formId`) | Fájl | Mezőkulcs (`key`) | Típus | Felirat (`label`) | Értékek / Validáció |
-| --- | --- | --- | --- | --- | --- |
-| `order` | `forms/order.form` | `customerName` | `textfield` | `customer_name` | Opcionális (Ügyfél neve) |
-| `order` | `forms/order.form` | `orderAmount` | `number` | `order_amount` | Opcionális (Rendelés összege) |
-| `order` | `forms/order.form` | `withinCredit` | `checkbox` | `Hitelkereten belül?` | `boolean` (DMN bemenet) |
-| `order` | `forms/order.form` | `overdueOver15Days` | `checkbox` | `Tartozás > 15 napja?` | `boolean` (DMN bemenet) |
-| `order` | `forms/order.form` | `totalDebtUnder20k` | `checkbox` | `Össz. tartozás < 20 000 Ft?` | `boolean` (DMN bemenet) |
-| `order` | `forms/order.form` | `partnerType` | `radio` | `Partner típusa` | `"standard"` / `"VIP"`, `required: true` (DMN bemenet) |
-| `financeCreditDecision` | `forms/financeCreditDecision.form` | `financeDecision` | `radio` | `Döntés` | `"true"` (jóváhagyva) / `"false"` (elutasítva), `required: true` |
-| `financeCreditDecision` | `forms/financeCreditDecision.form` | `decisionText` | `textarea` | `Megjegyzés` | Opcionális |
-| `delivery` | `forms/delivery.form` | `isDelivered` | `checkbox` | `Kiszállítva` | `boolean` (Sikeresen kiszállítva) |
-| `invoicing` | `forms/invoicing.form` | `isInvoiced` | `checkbox` | `Kiszámlázva` | `boolean` (Sikeresen számlázva) |
+| Űrlap (`formId`)        | Fájl                               | Mezőkulcs (`key`)   | Típus       | Felirat (`label`)             | Értékek / Validáció                                              |
+| ----------------------- | ---------------------------------- | ------------------- | ----------- | ----------------------------- | ---------------------------------------------------------------- |
+| `order`                 | `forms/order.form`                 | `customerName`      | `textfield` | `customer_name`               | Opcionális (Ügyfél neve)                                         |
+| `order`                 | `forms/order.form`                 | `orderAmount`       | `number`    | `order_amount`                | Opcionális (Rendelés összege)                                    |
+| `order`                 | `forms/order.form`                 | `withinCredit`      | `checkbox`  | `Hitelkereten belül?`         | `boolean` (DMN bemenet)                                          |
+| `order`                 | `forms/order.form`                 | `overdueOver15Days` | `checkbox`  | `Tartozás > 15 napja?`        | `boolean` (DMN bemenet)                                          |
+| `order`                 | `forms/order.form`                 | `totalDebtUnder20k` | `checkbox`  | `Össz. tartozás < 20 000 Ft?` | `boolean` (DMN bemenet)                                          |
+| `order`                 | `forms/order.form`                 | `partnerType`       | `radio`     | `Partner típusa`              | `"standard"` / `"VIP"`, `required: true` (DMN bemenet)           |
+| `financeCreditDecision` | `forms/financeCreditDecision.form` | `financeDecision`   | `radio`     | `Döntés`                      | `"true"` (jóváhagyva) / `"false"` (elutasítva), `required: true` |
+| `financeCreditDecision` | `forms/financeCreditDecision.form` | `decisionText`      | `textarea`  | `Megjegyzés`                  | `required: true`                                                 |
+| `delivery`              | `forms/delivery.form`              | `isDelivered`       | `checkbox`  | `Kiszállítva`                 | `boolean` (Sikeresen kiszállítva)                                |
+| `invoicing`             | `forms/invoicing.form`             | `isInvoiced`        | `checkbox`  | `Kiszámlázva`                 | `boolean` (Sikeresen számlázva)                                  |
 
 
 ## 5. Ismert lokális futtatási korlátok
